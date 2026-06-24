@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dyck-words"
+version = "0.1.0"
+description = "Dyck words, balanced parentheses, Catalan numbers, lexicographic rank/unrank, height paths, and non-crossing matchings in pure Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Amaar Chughtai" }]
+keywords = [
+  "combinatorics",
+  "dyck-words",
+  "balanced-parentheses",
+  "catalan-numbers",
+  "dyck-paths",
+  "non-crossing-matchings",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4", "mypy>=1.10", "hypothesis>=6"]
+
+[project.scripts]
+dyck-words = "dyck_words.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/amaar-mc/dyck-words"
+Repository = "https://github.com/amaar-mc/dyck-words"
+Issues = "https://github.com/amaar-mc/dyck-words/issues"
+Changelog = "https://github.com/amaar-mc/dyck-words/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dyck_words"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
